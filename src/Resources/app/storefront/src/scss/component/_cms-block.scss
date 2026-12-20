@@ -1,6 +1,8 @@
 .cms-block-image-text-gallery.text-overlay {
     .image-text-gallery-card {
         position: relative;
+        border-radius: $card-border-radius;
+        overflow: hidden;
     }
 
     .cms-element-text {
