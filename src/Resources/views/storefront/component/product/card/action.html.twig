@@ -1,7 +1,9 @@
 {% sw_extends '@Storefront/storefront/component/product/card/action.html.twig' %}
 
-{% block component_product_box_action_inner %}
+{% block component_product_box_action_buy %}
     {% if not config('PaulsBikeshopTheme.config.preventCart') %}
         {{ parent() }}
+    {% else %}
+        {{ sw_block('component_product_box_action_detail')|replace({ 'd-grid': 'd-flex justify-content-end' })|raw }}
     {% endif %}
 {% endblock %}

@@ -1,3 +1,13 @@
 .product-box {
     --#{$prefix}card-bg: #{$white};
 }
+
+.product-price-unit,
+.product-cheapest-price,
+.product-price-tax-link {
+    display: none;
+}
+
+.product-action {
+    margin-top: 0;
+}
