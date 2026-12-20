@@ -1,0 +1,13 @@
+.cms-block-image-text-gallery.text-overlay {
+    .image-text-gallery-card {
+        position: relative;
+    }
+
+    .cms-element-text {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        pointer-events: none;
+    }
+}
