@@ -1,0 +1,7 @@
+{% sw_extends '@Storefront/storefront/layout/footer/footer.html.twig' %}
+
+{% block layout_footer_vat %}
+    {% if not config('PaulsBikeshopTheme.config.preventCheckout') %}
+        {{ parent() }}
+    {% endif %}
+{% endblock %}
