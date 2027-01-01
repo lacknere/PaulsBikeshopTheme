@@ -1,5 +1,25 @@
 {% sw_extends '@Storefront/storefront/layout/header/header.html.twig' %}
 
+{% block layout_header_search %}
+    <div class="col-12 order-2 col-sm order-sm-1 header-search-col">
+        <div class="row">
+            <div class="col-sm-auto d-none d-sm-block d-lg-none">
+                {% block layout_header_navigation_toggle_tablet %}
+                    {{ parent() }}
+                {% endblock %}
+            </div>
+
+            <div class="col d-none d-lg-block">
+                {{ block('base_navigation', '@Storefront/storefront/layout/header.html.twig') }}
+            </div>
+
+            <div class="col col-lg-auto d-flex flex-column justify-content-center">
+                {% sw_include '@Storefront/storefront/layout/header/search.html.twig' %}
+            </div>
+        </div>
+    </div>
+{% endblock %}
+
 {% block layout_header_actions_account %}
     {% if not config('PaulsBikeshopTheme.config.preventAccount') %}
         {{ parent() }}
