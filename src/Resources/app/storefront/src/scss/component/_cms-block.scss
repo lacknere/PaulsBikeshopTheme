@@ -26,3 +26,25 @@
         }
     }
 }
+
+.cms-block-moorl-column-layout-3-2.about-us {
+    .moorl-column-layout {
+        > * {
+            overflow: hidden;
+
+            &:first-child {
+                border-top-right-radius: $card-border-radius;
+                border-bottom-right-radius: $card-border-radius;
+            }
+
+            &:last-child {
+                border-top-left-radius: $card-border-radius;
+                border-bottom-left-radius: $card-border-radius;
+            }
+        }
+    }
+
+    .cms-element-html {
+        height: 100%;
+    }
+}
