@@ -28,8 +28,12 @@
 }
 
 .cms-block-moorl-column-layout-3-2.about-us {
-    .moorl-column-layout {
-        > * {
+    .cms-element-html {
+        height: 100%;
+    }
+
+    @include media-breakpoint-up(md) {
+        .moorl-column-layout > * {
             overflow: hidden;
 
             &:first-child {
@@ -42,9 +46,5 @@
                 border-bottom-left-radius: $card-border-radius;
             }
         }
-    }
-
-    .cms-element-html {
-        height: 100%;
     }
 }
