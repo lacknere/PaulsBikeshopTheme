@@ -1,0 +1,101 @@
+{% set contactMedia = config('PaulsBikeshopTheme.config.contactMedia') %}
+
+{% if contactMedia %}
+    {% set contactMedia = searchMedia([contactMedia], context.context).get(contactMedia) %}
+{% endif %}
+
+{% block layout_footer_contact %}
+    <div class="contact-footer grid gap-3 mb-3">
+        <div class="contact-us g-col-12 g-col-md-7 d-flex flex-column flex-xxl-row bg-dark">
+            {% if contactMedia %}
+                <div class="cms-element-image is-cover w-100">
+                    <div class="w-100 cms-image-container is-cover" style="min-height: 340px;">
+                        {% set attributes = {
+                            class: 'cms-image',
+                            alt: '',
+                            title: '',
+                            'data-object-fit': 'cover',
+                            loading: 'lazy'
+                        } %}
+
+                        {% sw_thumbnails 'cms-image-thumbnails' with {
+                            media: contactMedia
+                        } %}
+                    </div>
+                </div>
+            {% endif %}
+
+            <div class="p-4">
+                <p class="mb-2 fw-bold text-white">
+                    <span class="text-primary">――</span>&nbsp; {{ 'footer.contactUs.title'|trans }}
+                </p>
+
+                <h2 class="text-white">
+                    {{ 'footer.contactUs.subtitle'|trans|raw }}
+                </h2>
+
+                <p class="text-white mb-0">
+                    {{ 'footer.contactUs.text'|trans }}
+                </p>
+
+                <div class="text-white text-nowrap mt-4 me-4">
+                    <div class="d-flex align-items-center">
+                        <i class="las la-phone pe-3 fs-rem-2 text-primary"></i>
+                        <a href="tel:{{ 'footer.contactUs.phone'|trans|replace({ ' ':'', '-':'' }) }}"
+                           class="text-reset text-decoration-none">
+                            {{ 'footer.contactUs.phone'|trans }}
+                        </a>
+                    </div>
+
+                    <div class="d-flex align-items-center mt-4">
+                        <i class="las la-at pe-3 fs-rem-2 text-primary"></i>
+                        <a href="mailto:{{ 'footer.contactUs.email'|trans }}"
+                           class="text-reset text-decoration-none">
+                            {{ 'footer.contactUs.email'|trans }}
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="visit-us g-col-12 g-col-md-5 h-100 p-4 bg-dark">
+            <p class="mb-2 fw-bold text-white">
+                <span class="text-primary">――</span>&nbsp; {{ 'footer.visitUs.title'|trans }}
+            </p>
+
+            <div class="d-flex flex-column flex-xxl-row justify-content-between mt-xxl-4">
+                <div class="d-flex flex-column justify-content-center text-white text-nowrap my-4 me-4">
+                    <div class="d-flex align-items-center">
+                        <i class="las la-map-marker pe-3 fs-rem-2 text-primary"></i>
+                        <span>
+                            {{ 'footer.visitUs.address'|trans|raw }}
+                        </span>
+                    </div>
+
+                    <div class="d-flex align-items-center mt-4">
+                        <i class="las la-clock pe-3 fs-rem-2 text-primary"></i>
+                        <span>
+                            {{ 'footer.visitUs.openingHours'|trans|raw }}
+                        </span>
+                    </div>
+                </div>
+
+                <div class="flex-fill">
+                    <div class="ratio ratio-21x9">
+                        <iframe src="{{ 'footer.visitUs.mapUrl'|trans }}"
+                                allowfullscreen=""
+                                loading="lazy"
+                                referrerpolicy="strict-origin-when-cross-origin">
+                        </iframe>
+                    </div>
+
+                    <a href="{{ 'footer.visitUs.routeUrl'|trans }}"
+                       target="_blank"
+                       class="btn btn-outline-light btn-wide mt-3">
+                        {{ 'footer.visitUs.planRoute'|trans }}
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

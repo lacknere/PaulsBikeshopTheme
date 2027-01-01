@@ -1,5 +1,22 @@
 {
     "listing": {
         "boxProductDetails": "Details ➜"
+    },
+    "footer": {
+        "contactUs": {
+            "title": "CONTACT US",
+            "subtitle": "We find the bike,<br>that suits you.",
+            "text": "Personal advice, honest recommendations and a wide selection ― at Paul's Bikeshop.",
+            "phone": "+43664 466 7777",
+            "email": "office@paulsbikeshop.com"
+        },
+        "visitUs": {
+            "title": "VISIT US IN BAD ST. LEONHARD",
+            "address": "Hauptplatz 12<br>9462 Bad St. Leonhard",
+            "openingHours": "Mon - Fri: 09:00 - 18:00<br>Sat: 09:00 - 13:00",
+            "mapUrl": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2722.8954017545207!2d14.791644400000003!3d46.9637451!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47702f7f2009390b%3A0x2f0b18a7d26eecac!2sHauptpl.%2010%2C%209462%20Bad%20St.%20Leonhard%20im%20Lavanttal!5e0!3m2!1sde!2sat!4v1794254582619!5m2!1sde!2sat",
+            "routeUrl": "https://maps.app.goo.gl/PriorbvwMJ8pCt2e6",
+            "planRoute": "Plan route ➜"
+        }
     }
 }

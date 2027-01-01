@@ -2,3 +2,22 @@
 .footer-bottom {
     background-color: $white;
 }
+
+@include media-breakpoint-up(md) {
+    .contact-footer {
+        .contact-us,
+        .visit-us {
+            overflow: hidden;
+        }
+
+        .contact-us {
+            border-top-right-radius: $card-border-radius;
+            border-bottom-right-radius: $card-border-radius;
+        }
+
+        .visit-us {
+            border-top-left-radius: $card-border-radius;
+            border-bottom-left-radius: $card-border-radius;
+        }
+    }
+}

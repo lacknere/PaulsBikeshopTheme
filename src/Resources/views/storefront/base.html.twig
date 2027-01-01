@@ -1,0 +1,7 @@
+{% sw_extends '@Storefront/storefront/base.html.twig' %}
+
+{% block base_esi_footer %}
+    {% sw_include '@Storefront/storefront/layout/footer/contact.html.twig' %}
+
+    {{ parent() }}
+{% endblock %}
