@@ -1,5 +1,19 @@
 {% sw_extends '@Storefront/storefront/layout/footer/footer.html.twig' %}
 
+{% block layout_footer_navigation %}
+    {% if footer.navigation.tree|length > 0 %}
+        {{ parent() }}
+    {% endif %}
+{% endblock %}
+
+{% block layout_footer_navigation_hotline %}{% endblock %}
+
+{% block layout_footer_payment_shipping_logos %}
+    {% if footer.paymentMethods|filter(paymentMethod => paymentMethod.media)|length > 0 or footer.shippingMethods|filter(shippingMethod => shippingMethod.media)|length > 0 %}
+        {{ parent() }}
+    {% endif %}
+{% endblock %}
+
 {% block layout_footer_vat %}
     {% if not config('PaulsBikeshopTheme.config.preventCheckout') %}
         {{ parent() }}
