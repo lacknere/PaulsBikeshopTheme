@@ -5,3 +5,9 @@
         {{ parent() }}
     {% endif %}
 {% endblock %}
+
+{% block layout_footer_copyright %}
+    <div class="footer-copyright">
+        &copy; {{ 'now'|date('Y') }} {{ context.salesChannel.name }}
+    </div>
+{% endblock %}
