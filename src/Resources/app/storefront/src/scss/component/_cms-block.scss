@@ -5,6 +5,14 @@
         overflow: hidden;
     }
 
+    .cms-element-image::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background-color: rgba(0, 0, 0, 0.4);
+    }
+
     .cms-element-text {
         position: absolute;
         left: 0;
